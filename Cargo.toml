@@ -1,0 +1,28 @@
+[package]
+name = "turn"
+version = "0.1.0"
+edition = "2024"
+authors = ["BinBandit <crazywolf132@gmail.com>"]
+description = "TODO: describe your app"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+rust-version = "1.94"
+
+[dependencies]
+ratatui = { version = "0.30", default-features = false, features = ["crossterm", "layout-cache", "underline-color"] }
+crossterm = "0.29"
+tokio = { version = "1.52", default-features = false, features = ["macros", "rt-multi-thread", "sync", "time"] }
+anyhow = "1.0"
+
+# Ctrl-Z suspend needs to raise SIGTSTP; there is no way to do that from std
+# without `unsafe`, which this crate forbids.
+[target.'cfg(unix)'.dependencies]
+signal-hook = { version = "0.3", default-features = false }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"
+
+[lints.rust]
+unsafe_code = "forbid"
